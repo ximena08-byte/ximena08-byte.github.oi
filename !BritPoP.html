@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>British Indie Wave | Descubre el Sonido Británico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --gray-100: #f5f5f5;
+            --gray-200: #e5e5e5;
+            --gray-800: #262626;
+            --gray-900: #171717;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* MENU DE NAVEGACION */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--gray-800);
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--white);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* HERO SECTION CON IMAGEN DE FONDO */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1920&q=80') center/cover no-repeat fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            border: 2px solid var(--white);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .cta-button:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* SECCION DE BANDAS CON TABLA */
+        .bands-section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--white);
+        }
+
+        /* TABLA DE BANDAS */
+        .bands-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 3rem;
+            background: var(--gray-900);
+            border: 1px solid var(--gray-800);
+        }
+
+        .bands-table thead {
+            background: var(--gray-800);
+        }
+
+        .bands-table th {
+            padding: 1.5rem;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            border-bottom: 2px solid var(--white);
+        }
+
+        .bands-table td {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-800);
+            vertical-align: middle;
+        }
+
+        .bands-table tr {
+            transition: all 0.3s ease;
+        }
+
+        .bands-table tr:hover {
+            background: var(--gray-800);
+        }
+
+        .band-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .band-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+            filter: grayscale(100%);
+            transition: filter 0.3s ease;
+        }
+
+        .bands-table tr:hover .band-img {
+            filter: grayscale(0%);
+        }
+
+        .band-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .band-genre {
+            font-size: 0.85rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .spotify-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            background: #1DB954;
+            color: var(--black);
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .spotify-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(29, 185, 84, 0.4);
+        }
+
+        .spotify-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* SECCION DE ARTICULOS/PARRAFOS */
+        .content-section {
+            background: var(--gray-100);
+            color: var(--black);
+            padding: 6rem 2rem;
+        }
+
+        .content-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .content-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .content-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--black);
+        }
+
+        .content-card p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--gray-800);
+        }
+
+        /* SECCION DE VIDEO */
+        .video-section {
+            padding: 6rem 2rem;
+            text-align: center;
+            background: var(--black);
+        }
+
+        .video-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border: 3px solid var(--gray-800);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* FORMULARIO DE CONTACTO */
+        .contact-section {
+            background: var(--gray-900);
+            padding: 6rem 2rem;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: var(--black);
+            border: 1px solid var(--gray-800);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--white);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--white);
+            color: var(--black);
+            border: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--gray-200);
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--black);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--gray-800);
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        /* TIPOS DE LETRA ESPECIALES */
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-sans {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .bands-table {
+                font-size: 0.85rem;
+            }
+            
+            .bands-table th,
+            .bands-table td {
+                padding: 1rem 0.5rem;
+            }
+            
+            .band-img {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENU DE NAVEGACION -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">BRITISH WAVE</a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#bandas">Bandas</a></li>
+                <li><a href="#descubre">Descubre</a></li>
+                <li><a href="#video">Video</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO CON IMAGEN DE FONDO -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1 class="font-display">THE SOUND<br>OF BRITAIN</h1>
+            <p class="font-sans">Descubre las mejores bandas británicas del momento</p>
+            <a href="#bandas" class="cta-button">Explorar Bandas</a>
+        </div>
+    </section>
+
+    <!-- SECCION DE BANDAS CON TABLA -->
+    <section class="bands-section" id="bandas">
+        <h2 class="section-title font-display">Bandas Destacadas</h2>
+        
+        <table class="bands-table">
+            <thead>
+                <tr>
+                    <th>Banda</th>
+                    <th>Origen</th>
+                    <th>Género</th>
+                    <th>Escuchar</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="band-info">
+                            <img src="https://i.scdn.co/image/ab6761610000e5eb9d6fc9e9470b0c3f6a0e5e5e" alt="The 1975" class="band-img">
+                            <div>
+                                <div class="band-name">The 1975</div>
+                                <div class="band-genre">Indie Pop / Rock</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>Manchester, UK</td>
+                    <td>Indie Pop, New Wave</td>
+                    <td>
+                        <a href="https://open.spotify.com/artist/3mIj9lX2MWu7mhxc2Ay3cP" target="_blank" class="spotify-link">
+                            <svg class="spotify-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                            </svg>
+                            Spotify
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="band-info">
+                            <img src="https://i.scdn.co/image/ab6761610000e5eb7da39dea0a72f581247fe2aa" alt="Arctic Monkeys" class="band-img">
+                            <div>
+                                <div class="band-name">Arctic Monkeys</div>
+                                <div class="band-genre">Indie Rock</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>Sheffield, UK</td>
+                    <td>Indie Rock, Garage Rock</td>
+                    <td>
+                        <a href="https://open.spotify.com/artist/7Ln80lUS6He07XvHI8qqHH" target="_blank" class="spotify-link">
+                            <svg class="spotify-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                            </svg>
+                            Spotify
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="band-info">
+                            <img src="https://i.scdn.co/image/ab6761610000e5ebed3b3ee1d3dc0e44cf3ee2d7" alt="The Smiths" class="band-img">
+                            <div>
+                                <div class="band-name">The Smiths</div>
+                                <div class="band-genre">Alternative Rock</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>Manchester, UK</td>
+                    <td>Indie Pop, Jangle Pop</td>
+                    <td>
+                        <a href="https://open.spotify.com/artist/3yY2gUcIsjMr8fnzk4Q5sX" target="_blank" class="spotify-link">
+                            <svg class="spotify-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                            </svg>
+                            Spotify
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="band-info">
+                            <img src="https://i.scdn.co/image/ab6761610000e5eb1fdcea680f7033fd6f5b6c9f" alt="Radiohead" class="band-img">
+                            <div>
+                                <div class="band-name">Radiohead</div>
+                                <div class="band-genre">Art Rock</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>Abingdon, UK</td>
+                    <td>Alternative Rock, Art Rock</td>
+                    <td>
+                        <a href="https://open.spotify.com/artist/4Z8W4fKeB5YxbusRsdQVPb" target="_blank" class="spotify-link">
+                            <svg class="spotify-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                            </svg>
+                            Spotify
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="band-info">
+                            <img src="https://i.scdn.co/image/ab6761610000e5eb5d0f3b7a5e8b71f7f5c9e8f1" alt="Oasis" class="band-img">
+                            <div>
+                                <div class="band-name">Oasis</div>
+                                <div class="band-genre">Britpop</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>Manchester, UK</td>
+                    <td>Britpop, Rock</td>
+                    <td>
+                        <a href="https://open.spotify.com/artist/2DaxqgrOhkeH0fpeiQq2f4" target="_blank" class="spotify-link">
+                            <svg class="spotify-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                            </svg>
+                            Spotify
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="band-info">
+                            <img src="https://i.scdn.co/image/ab6761610000e5ebd7b61c8c5e6c7c7c7c7c7c7c" alt="Glass Animals" class="band-img">
+                            <div>
+                                <div class="band-name">Glass Animals</div>
+                                <div class="band-genre">Indie Pop</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>Oxford, UK</td>
+                    <td>Indie Pop, Psychedelic Pop</td>
+                    <td>
+                        <a href="https://open.spotify.com/artist/4yvcSjfuXPGJn6BPjG84qJ" target="_blank" class="spotify-link">
+                            <svg class="spotify-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                            </svg>
+                            Spotify
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="band-info">
+                            <img src="https://i.scdn.co/image/ab6761610000e5eb9d6fc9e9470b0c3f6a0e5e5e" alt="Catfish and the Bottlemen" class="band-img">
+                            <div>
+                                <div class="band-name">Catfish and the Bottlemen</div>
+                                <div class="band-genre">Indie Rock</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>Llandudno, Wales</td>
+                    <td>Indie Rock, Alternative</td>
+                    <td>
+                        <a href="https://open.spotify.com/artist/7CCjtD0hCK005Bvg2WG1a7" target="_blank" class="spotify-link">
+                            <svg class="spotify-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                            </svg>
+                            Spotify
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="band-info">
+                            <img src="https://i.scdn.co/image/ab6761610000e5eb7da39dea0a72f581247fe2aa" alt="Circa Waves" class="band-img">
+                            <div>
+                                <div class="band-name">Circa Waves</div>
+                                <div class="band-genre">Indie Rock</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>Liverpool, UK</td>
+                    <td>Indie Rock, Surf Rock</td>
+                    <td>
+                        <a href="https://open.spotify.com/artist/6ZvDJs17LX6e3fo0gR6W1P" target="_blank" class="spotify-link">
+                            <svg class="spotify-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                            </svg>
+                            Spotify
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- SECCION DE PARRAFOS/ARTICULOS -->
+    <section class="content-section" id="descubre">
+        <h2 class="section-title font-display" style="color: var(--black);">El Sonido Británico</h2>
+        
+        <div class="content-grid">
+            <article class="content-card">
+                <h3 class="font-display">The 1975: Revolución Indie</h3>
+                <p>Originarios de Manchester, The 1975 han redefinido el sonido indie británico con su mezcla única de pop rock, new wave y elementos electrónicos. Su capacidad para evolucionar musicalmente mientras mantienen una identidad distintiva los ha convertido en uno de los actos más importantes del Reino Unido [^5^].</p>
+            </article>
+            
+            <article class="content-card">
+                <h3 class="font-display">Arctic Monkeys: Leyendas Modernas</h3>
+                <p>Con más de 20 años de carrera, Arctic Monkeys dominan la escena indie británica. En 2024, fueron la banda más escuchada en Spotify UK, con cuatro de sus canciones en el top 5 indie [^2^]. Su evolución desde el garage rock hasta sonidos más experimentales los mantiene relevantes.</p>
+            </article>
+            
+            <article class="content-card">
+                <h3 class="font-display">Nueva Ola Británica</h3>
+                <p>Bandas como Glass Animals, Catfish and the Bottlemen y Circa Waves representan la nueva generación del rock británico. Con influencias que van desde el indie pop hasta el surf rock, estas bandas mantienen viva la tradición de la música británica mientras exploran nuevos territorios sonoros [^3^][^5^].</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- SECCION DE VIDEO -->
+    <section class="video-section" id="video">
+        <h2 class="section-title font-display">En Vivo</h2>
+        <p style="margin-bottom: 2rem; color: #888;">The 1975 - Somebody Else (Live)</p>
+        
+        <div class="video-container">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/7BJ7MDOmLPE" title="The 1975 Live" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <!-- FORMULARIO DE CONTACTO -->
+    <section class="contact-section" id="contacto">
+        <h2 class="section-title font-display">Suscríbete</h2>
+        
+        <div class="form-container">
+            <form>
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="banda-favorita">Tu Banda Favorita</label>
+                    <select id="banda-favorita" name="banda-favorita">
+                        <option value="">Selecciona una banda</option>
+                        <option value="the1975">The 1975</option>
+                        <option value="arcticmonkeys">Arctic Monkeys</option>
+                        <option value="thesmiths">The Smiths</option>
+                        <option value="radiohead">Radiohead</option>
+                        <option value="oasis">Oasis</option>
+                        <option value="glassanimals">Glass Animals</option>
+                        <option value="catfish">Catfish and the Bottlemen</option>
+                        <option value="circawaves">Circa Waves</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos qué te gusta de la música británica..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p class="footer-text font-sans">© 2024 BRITISH WAVE. PROYECTO EXAMEN CESAR ALEJANDRO CERVANTES V.</p>
+        <p class="footer-text font-sans" style="margin-top: 0.5rem; font-size: 0.8rem;">Diseñado con ❤️ para amantes de la música británica</p>
+    </footer>
+
+</body>
+</html>
